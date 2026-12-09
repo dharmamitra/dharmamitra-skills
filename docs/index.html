@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The DharmaMitra skill for OpenCode · what it does · how to add it on Mac and Windows</title>
-<meta name="description" content="What the DharmaMitra skill for OpenCode does, and how to install it on macOS and Windows.">
+<title>The DharmaMitra skill for OpenCode · how to add it on Mac and Windows · what it does</title>
+<meta name="description" content="How to install the DharmaMitra skill for OpenCode on macOS and Windows, and what it does.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css">
@@ -157,15 +157,109 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
 <section class="slide cover" data-crumb="Cover">
   <p class="eyebrow">DharmaMitra · a skill for OpenCode</p>
   <h1>The DharmaMitra skill</h1>
-  <p class="sub">What it does, and how to add it to OpenCode on Mac and Windows</p>
+  <p class="sub">How to add it to OpenCode on Mac and Windows, and what it does</p>
   <div class="bottom">
     <div class="by"><div class="badge" aria-hidden="true">DM</div><div><b>DharmaMitra</b><span>dharmamitra.org</span></div></div>
     <div class="hint">Press Space or →, or swipe, to begin</div>
   </div>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does</p>
+<section class="slide" data-crumb="Part 1 · Setup · Before you add it">
+  <p class="eyebrow">Part 1 · Setup · Before you add it</p>
+  <h2>What it needs</h2>
+  <p class="lead" style="font-size:.92em">OpenCode, set up as in the <a href="https://workshop-data.dharmamitra.org/09%20December%20Wednesday/slides.html">workshop slides</a>, and three small tools that the skill's scripts call: <b>bash</b>, <b>jq</b> and <b>Python 3</b>.</p>
+  <div class="cols">
+    <div class="os">
+      <p class="label">Mac</p>
+      <p style="margin-top:0">Open <b>Terminal</b> and check that both answer with a version number:</p>
+      <div class="cmd"><code>jq --version</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
+      <p>No jq? Install it with <a href="https://brew.sh">Homebrew</a>:</p>
+      <div class="cmd"><code>brew install jq</code><button class="copy" type="button">Copy</button></div>
+      <p>If macOS offers to install the developer tools when you type <code>python3</code>, accept. bash is already there.</p>
+    </div>
+    <div class="os">
+      <p class="label">Windows</p>
+      <p style="margin-top:0">Open <b>PowerShell</b> and run these, one line at a time:</p>
+      <div class="cmd"><code>winget install --id Git.Git -e</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>winget install --id jqlang.jq -e</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
+      <p>If Windows says Python was not found, type <code>python3</code> alone. The Microsoft Store opens: install Python there. Then two settings:</p>
+      <div class="cmd"><code>setx SHELL "C:\Program Files\Git\bin\bash.exe"</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>setx PYTHONUTF8 1</code><button class="copy" type="button">Copy</button></div>
+      <p>Close PowerShell and OpenCode and open them again.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:.8em">Why the two Windows settings: the skill's scripts are bash scripts, and Git for Windows brings bash. The first line tells OpenCode to run its commands there. The second lets Python read and write Tibetan, Chinese and diacritics.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · Setup · Let OpenCode add it">
+  <p class="eyebrow">Part 1 · Setup · Add the skill</p>
+  <h2>Let OpenCode add it</h2>
+  <p class="lead">The quick way: OpenCode can fetch the skills from GitHub and put them in the right place itself.</p>
+  <ol class="steps">
+    <li>Start OpenCode, in any folder, and paste this:
+      <div class="prompt" style="margin-top:.5em"><code>The skills for the DharmaMitra project are at https://github.com/dharmamitra/dharmamitra-skills. Can you install them globally, so that they are available everywhere?</code><button class="copy" type="button">Copy</button></div>
+    </li>
+    <li>OpenCode asks whether it may run commands and write outside your project folder. Allow it: it downloads the repository and copies the skills into the skills folder of OpenCode.</li>
+    <li>Close OpenCode and open it again.</li>
+  </ol>
+  <p class="after"><span class="ok">Good:</span> OpenCode reports two folders, <b>dharmamitra</b> and <b>dharmamitra-local-ocr</b>, in <code>~/.config/opencode/skills</code> (Windows: <code>%USERPROFILE%\.config\opencode\skills</code>), each with a <b>SKILL.md</b> directly inside.</p>
+  <p class="small">The tools from “What it needs” are still required. If this does not work, or you would rather do it yourself, the next slide adds the skill by hand.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · Setup · Add the skill by hand">
+  <p class="eyebrow">Part 1 · Setup · Add the skill</p>
+  <h2>Or add it by hand</h2>
+  <ol class="steps">
+    <li>Download <a href="dharmamitra.zip" download><b>dharmamitra.zip</b></a> from the workshop materials.</li>
+    <li>Unzip it (Mac: double-click it; Windows: right-click it and choose <b>Extract All</b>). You get a folder called <b>dharmamitra</b>. Inside it is a file called <b>SKILL.md</b>.</li>
+    <li>Open the <b>skills</b> folder of OpenCode.
+      <div class="cols" style="margin-top:.5em">
+        <div class="col">
+          <div class="os">
+            <p class="label">Mac</p>
+            <div class="cmd"><code>~/.config/opencode/skills</code><button class="copy" type="button">Copy</button></div>
+          </div>
+          <p class="under">In Finder, choose <b>Go → Go to Folder…</b>, paste this and press <b>Return</b>.</p>
+        </div>
+        <div class="col">
+          <div class="os">
+            <p class="label">Windows</p>
+            <div class="cmd"><code>%USERPROFILE%\.config\opencode\skills</code><button class="copy" type="button">Copy</button></div>
+          </div>
+          <p class="under">In File Explorer, paste this into the address bar and press <b>Enter</b>.</p>
+        </div>
+      </div>
+      <p class="small" style="margin:.35em 0 0">No skills folder yet? Open the <b>opencode</b> folder one level up and make a new folder called <b>skills</b>.</p>
+    </li>
+    <li>Drag the <b>dharmamitra</b> folder into the <b>skills</b> folder.</li>
+    <li>Close OpenCode and open it again.</li>
+  </ol>
+  <p class="warn">The folder must be called exactly <b>dharmamitra</b>, with <b>SKILL.md</b> directly inside it. If you got <b>dharmamitra 2</b>, or a dharmamitra folder inside another dharmamitra folder, rename it or move the inner one.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · Setup · Check">
+  <p class="eyebrow">Part 1 · Setup · Check</p>
+  <h2>Check that it works</h2>
+  <p class="lead" style="font-size:.92em">Start OpenCode in your project folder and ask these three things, one after the other.</p>
+
+  <div class="prompt"><code>Which skills do you have for Buddhist texts?</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> the answer names <b>dharmamitra</b>.</p>
+
+  <div class="prompt"><code>Use the dharmamitra skill: find Tibetan passages about the mind being clear light by nature</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> a numbered list of passages, each with its title, its segment number and a link into the DharmaMitra reading room.</p>
+
+  <div class="prompt"><code>Use the dharmamitra skill and DharmaMitra's translation service to translate: evaṃ mayā śrutam ekasmin samaye bhagavān śrāvastyāṃ viharati sma</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> an English translation comes back within a minute or so, and the agent saves it under <code>output/translations/</code>.</p>
+
+  <p class="small">Have a scan of a Tibetan or Sanskrit text? Put the PDF or image in your project folder and ask <code>OCR scans/mytext.pdf</code>, with your own file name. <span class="ok">Good:</span> a text file under <code>sources/</code>, and the agent tells you how the first page compares with its image.</p>
+
+  <p class="small">If OpenCode asks whether it may read or run files in the skill folder, allow it. The skill lives outside your project folder, so OpenCode may ask the first time. If something does not work, the last slide, “If something goes wrong”, lists the usual causes.</p>
+</section>
+
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does</p>
   <h2>One skill, three kinds of work</h2>
   <div class="cards">
     <div class="card">
@@ -185,8 +279,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="lead">You ask in plain words. The agent reads the skill, picks the function that fits, runs it, and writes the result into your folder.</p>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does</p>
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does</p>
   <h2>What you can ask for</h2>
   <table>
     <thead><tr><th style="width:17%">Used for</th><th>Functions</th></tr></thead>
@@ -224,8 +318,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:1em">These are the seven functions of the skill. You do not type their names. Describe what you want, as on the next slides. When a request needs it, the agent also fetches a passage by its segment number, or finds the corpus file name of a text, by itself.</p>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does · Translating</p>
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does · Translating</p>
   <h2>Three ways to translate</h2>
   <table>
     <thead><tr><th style="width:18%">Function</th><th style="width:14%">Who translates</th><th style="width:15%">Languages</th><th>What happens</th><th style="width:20%">You say</th></tr></thead>
@@ -256,8 +350,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:1em">Results: <code>output/translations/</code> for the first two, <code>output/documents/&lt;work&gt;/</code> for the third. If you only say “translate this”, the agent asks which of the three you want. The two research functions can hand the translating to Gemini: set <code>GEMINI_API_KEY</code> and say “use the Gemini engine”.</p>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does · Finding and editing</p>
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does · Finding and editing</p>
   <h2>Find passages, build an apparatus</h2>
   <table>
     <thead><tr><th style="width:19%">Function</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
@@ -279,8 +373,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:1em">A search that finds nothing does not show that the passage is absent. Ask the agent to search all languages, or to search by meaning only.</p>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does · Mapping</p>
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does · Mapping</p>
   <h2>Map a text across the canon</h2>
   <table>
     <thead><tr><th style="width:19%">Function</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
@@ -296,8 +390,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:1em">An empty result does not mean “no relationship”. DharmaNexus has not stored parallels for every text. The agent then tries the root text, or searches for single passages.</p>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does · Scans</p>
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does · Scans</p>
   <h2>Start from a scan</h2>
   <table>
     <thead><tr><th style="width:19%">Where it runs</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
@@ -319,8 +413,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:1em">OCR is machine transcription. The agent compares a page with its image before it builds on the text, and you should too. The second skill is <a href="dharmamitra-local-ocr.zip" download><b>dharmamitra-local-ocr.zip</b></a>; it needs <code>uv</code> and, for Sanskrit, <code>llama.cpp</code>.</p>
 </section>
 
-<section class="slide" data-crumb="Part 1 · What the skill does">
-  <p class="eyebrow">Part 1 · What the skill does</p>
+<section class="slide" data-crumb="Part 2 · What the skill does">
+  <p class="eyebrow">Part 2 · What the skill does</p>
   <h2>Where your files go</h2>
   <p class="lead">Start OpenCode in the folder that holds your project. The skill uses three folders there and makes them when it needs them.</p>
   <table>
@@ -334,102 +428,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:1em">You can also paste a passage into the chat and need no folders at all. A scan can lie anywhere in your project, for example in a folder called <code>scans</code>: name the file when you ask for OCR. Word and PDF references need two more tools, pandoc and poppler; the agent tells you if they are missing. The skill keeps a small cache of its own in a folder called <code>data</code> inside the skill folder. You can delete that at any time.</p>
 </section>
 
-<section class="slide" data-crumb="Setup · Before you add it">
-  <p class="eyebrow">Setup · Before you add it</p>
-  <h2>What it needs</h2>
-  <p class="lead" style="font-size:.92em">OpenCode, set up as in the <a href="https://workshop-data.dharmamitra.org/09%20December%20Wednesday/slides.html">workshop slides</a>, and three small tools that the skill's scripts call: <b>bash</b>, <b>jq</b> and <b>Python 3</b>.</p>
-  <div class="cols">
-    <div class="os">
-      <p class="label">Mac</p>
-      <p style="margin-top:0">Open <b>Terminal</b> and check that both answer with a version number:</p>
-      <div class="cmd"><code>jq --version</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
-      <p>No jq? Install it with <a href="https://brew.sh">Homebrew</a>:</p>
-      <div class="cmd"><code>brew install jq</code><button class="copy" type="button">Copy</button></div>
-      <p>If macOS offers to install the developer tools when you type <code>python3</code>, accept. bash is already there.</p>
-    </div>
-    <div class="os">
-      <p class="label">Windows</p>
-      <p style="margin-top:0">Open <b>PowerShell</b> and run these, one line at a time:</p>
-      <div class="cmd"><code>winget install --id Git.Git -e</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>winget install --id jqlang.jq -e</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
-      <p>If Windows says Python was not found, type <code>python3</code> alone. The Microsoft Store opens: install Python there. Then two settings:</p>
-      <div class="cmd"><code>setx SHELL "C:\Program Files\Git\bin\bash.exe"</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>setx PYTHONUTF8 1</code><button class="copy" type="button">Copy</button></div>
-      <p>Close PowerShell and OpenCode and open them again.</p>
-    </div>
-  </div>
-  <p class="small" style="margin-top:.8em">Why the two Windows settings: the skill's scripts are bash scripts, and Git for Windows brings bash. The first line tells OpenCode to run its commands there. The second lets Python read and write Tibetan, Chinese and diacritics.</p>
-</section>
-
-<section class="slide" data-crumb="Setup · Let OpenCode add it">
-  <p class="eyebrow">Setup · Add the skill</p>
-  <h2>Let OpenCode add it</h2>
-  <p class="lead">The quick way: OpenCode can fetch the skills from GitHub and put them in the right place itself.</p>
-  <ol class="steps">
-    <li>Start OpenCode, in any folder, and paste this:
-      <div class="prompt" style="margin-top:.5em"><code>The skills for the DharmaMitra project are at https://github.com/dharmamitra/dharmamitra-skills. Can you install them globally, so that they are available everywhere?</code><button class="copy" type="button">Copy</button></div>
-    </li>
-    <li>OpenCode asks whether it may run commands and write outside your project folder. Allow it: it downloads the repository and copies the skills into the skills folder of OpenCode.</li>
-    <li>Close OpenCode and open it again.</li>
-  </ol>
-  <p class="after"><span class="ok">Good:</span> OpenCode reports two folders, <b>dharmamitra</b> and <b>dharmamitra-local-ocr</b>, in <code>~/.config/opencode/skills</code> (Windows: <code>%USERPROFILE%\.config\opencode\skills</code>), each with a <b>SKILL.md</b> directly inside.</p>
-  <p class="small">The tools from “What it needs” are still required. If this does not work, or you would rather do it yourself, the next slide adds the skill by hand.</p>
-</section>
-
-<section class="slide" data-crumb="Setup · Add the skill by hand">
-  <p class="eyebrow">Setup · Add the skill</p>
-  <h2>Or add it by hand</h2>
-  <ol class="steps">
-    <li>Download <a href="dharmamitra.zip" download><b>dharmamitra.zip</b></a> from the workshop materials.</li>
-    <li>Unzip it (Mac: double-click it; Windows: right-click it and choose <b>Extract All</b>). You get a folder called <b>dharmamitra</b>. Inside it is a file called <b>SKILL.md</b>.</li>
-    <li>Open the <b>skills</b> folder of OpenCode.
-      <div class="cols" style="margin-top:.5em">
-        <div class="col">
-          <div class="os">
-            <p class="label">Mac</p>
-            <div class="cmd"><code>~/.config/opencode/skills</code><button class="copy" type="button">Copy</button></div>
-          </div>
-          <p class="under">In Finder, choose <b>Go → Go to Folder…</b>, paste this and press <b>Return</b>.</p>
-        </div>
-        <div class="col">
-          <div class="os">
-            <p class="label">Windows</p>
-            <div class="cmd"><code>%USERPROFILE%\.config\opencode\skills</code><button class="copy" type="button">Copy</button></div>
-          </div>
-          <p class="under">In File Explorer, paste this into the address bar and press <b>Enter</b>.</p>
-        </div>
-      </div>
-      <p class="small" style="margin:.35em 0 0">No skills folder yet? Open the <b>opencode</b> folder one level up and make a new folder called <b>skills</b>.</p>
-    </li>
-    <li>Drag the <b>dharmamitra</b> folder into the <b>skills</b> folder.</li>
-    <li>Close OpenCode and open it again.</li>
-  </ol>
-  <p class="warn">The folder must be called exactly <b>dharmamitra</b>, with <b>SKILL.md</b> directly inside it. If you got <b>dharmamitra 2</b>, or a dharmamitra folder inside another dharmamitra folder, rename it or move the inner one.</p>
-</section>
-
-<section class="slide" data-crumb="Setup · Check">
-  <p class="eyebrow">Setup · Check</p>
-  <h2>Check that it works</h2>
-  <p class="lead" style="font-size:.92em">Start OpenCode in your project folder and ask these three things, one after the other.</p>
-
-  <div class="prompt"><code>Which skills do you have for Buddhist texts?</code><button class="copy" type="button">Copy</button></div>
-  <p class="after"><span class="ok">Good:</span> the answer names <b>dharmamitra</b>.</p>
-
-  <div class="prompt"><code>Use the dharmamitra skill: find Tibetan passages about the mind being clear light by nature</code><button class="copy" type="button">Copy</button></div>
-  <p class="after"><span class="ok">Good:</span> a numbered list of passages, each with its title, its segment number and a link into the DharmaMitra reading room.</p>
-
-  <div class="prompt"><code>Use the dharmamitra skill and DharmaMitra's translation service to translate: evaṃ mayā śrutam ekasmin samaye bhagavān śrāvastyāṃ viharati sma</code><button class="copy" type="button">Copy</button></div>
-  <p class="after"><span class="ok">Good:</span> an English translation comes back within a minute or so, and the agent saves it under <code>output/translations/</code>.</p>
-
-  <p class="small">Have a scan of a Tibetan or Sanskrit text? Put the PDF or image in your project folder and ask <code>OCR scans/mytext.pdf</code>, with your own file name. <span class="ok">Good:</span> a text file under <code>sources/</code>, and the agent tells you how the first page compares with its image.</p>
-
-  <p class="small">If OpenCode asks whether it may read or run files in the skill folder, allow it. The skill lives outside your project folder, so OpenCode may ask the first time.</p>
-</section>
-
-<section class="slide" data-crumb="Setup · If something goes wrong">
-  <p class="eyebrow">Setup · If something goes wrong</p>
+<section class="slide" data-crumb="If something goes wrong">
+  <p class="eyebrow">If something goes wrong</p>
   <h2>If something goes wrong</h2>
   <table>
     <thead><tr><th style="width:36%">What you see</th><th>What to do</th></tr></thead>
