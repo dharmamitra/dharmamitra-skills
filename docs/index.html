@@ -164,48 +164,19 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   </div>
 </section>
 
-<section class="slide" data-crumb="Part 1 · Setup · Before you add it">
-  <p class="eyebrow">Part 1 · Setup · Before you add it</p>
-  <h2>What it needs</h2>
-  <p class="lead" style="font-size:.92em">OpenCode, set up as in the <a href="https://workshop-data.dharmamitra.org/09%20December%20Wednesday/slides.html">workshop slides</a>, and three small tools that the skill's scripts call: <b>bash</b>, <b>jq</b> and <b>Python 3</b>.</p>
-  <div class="cols">
-    <div class="os">
-      <p class="label">Mac</p>
-      <p style="margin-top:0">Open <b>Terminal</b> and check that both answer with a version number:</p>
-      <div class="cmd"><code>jq --version</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
-      <p>No jq? Install it with <a href="https://brew.sh">Homebrew</a>:</p>
-      <div class="cmd"><code>brew install jq</code><button class="copy" type="button">Copy</button></div>
-      <p>If macOS offers to install the developer tools when you type <code>python3</code>, accept. bash is already there.</p>
-    </div>
-    <div class="os">
-      <p class="label">Windows</p>
-      <p style="margin-top:0">Open <b>PowerShell</b> and run these, one line at a time:</p>
-      <div class="cmd"><code>winget install --id Git.Git -e</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>winget install --id jqlang.jq -e</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
-      <p>If Windows says Python was not found, type <code>python3</code> alone. The Microsoft Store opens: install Python there. Then two settings:</p>
-      <div class="cmd"><code>setx SHELL "C:\Program Files\Git\bin\bash.exe"</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>setx PYTHONUTF8 1</code><button class="copy" type="button">Copy</button></div>
-      <p>Close PowerShell and OpenCode and open them again.</p>
-    </div>
-  </div>
-  <p class="small" style="margin-top:.8em">Why the two Windows settings: the skill's scripts are bash scripts, and Git for Windows brings bash. The first line tells OpenCode to run its commands there. The second lets Python read and write Tibetan, Chinese and diacritics.</p>
-</section>
-
 <section class="slide" data-crumb="Part 1 · Setup · Let OpenCode add it">
   <p class="eyebrow">Part 1 · Setup · Add the skill</p>
   <h2>Let OpenCode add it</h2>
   <p class="lead">The quick way: OpenCode can fetch the skills from GitHub and put them in the right place itself.</p>
   <ol class="steps">
     <li>Start OpenCode, in any folder, and paste this:
-      <div class="prompt" style="margin-top:.5em"><code>The skills for the DharmaMitra project are at https://github.com/dharmamitra/dharmamitra-skills. Can you install them globally, so that they are available everywhere?</code><button class="copy" type="button">Copy</button></div>
+      <div class="prompt" style="margin-top:.5em"><code>The skills for the DharmaMitra project are at https://github.com/dharmamitra/dharmamitra-skills. Can you install them globally, so that they are available everywhere? Please also check that the tools they need are on this computer, and set up what is missing.</code><button class="copy" type="button">Copy</button></div>
     </li>
-    <li>OpenCode asks whether it may run commands and write outside your project folder. Allow it: it downloads the repository and copies the skills into the skills folder of OpenCode.</li>
+    <li>OpenCode asks whether it may run commands and write outside your project folder. Allow it: it downloads the repository, copies the skills into the skills folder of OpenCode, and checks the few small tools the skills use (bash, jq, Python 3). If one is missing it installs it or tells you how.</li>
     <li>Close OpenCode and open it again.</li>
   </ol>
   <p class="after"><span class="ok">Good:</span> OpenCode reports two folders, <b>dharmamitra</b> and <b>dharmamitra-local-ocr</b>, in <code>~/.config/opencode/skills</code> (Windows: <code>%USERPROFILE%\.config\opencode\skills</code>), each with a <b>SKILL.md</b> directly inside.</p>
-  <p class="small">The tools from “What it needs” are still required. If this does not work, or you would rather do it yourself, the next slide adds the skill by hand.</p>
+  <p class="small">If this does not work, or you would rather do it yourself, the next slide adds the skill by hand.</p>
 </section>
 
 <section class="slide" data-crumb="Part 1 · Setup · Add the skill by hand">
@@ -234,7 +205,7 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
       <p class="small" style="margin:.35em 0 0">No skills folder yet? Open the <b>opencode</b> folder one level up and make a new folder called <b>skills</b>.</p>
     </li>
     <li>Drag the <b>dharmamitra</b> folder into the <b>skills</b> folder.</li>
-    <li>Close OpenCode and open it again.</li>
+    <li>Close OpenCode and open it again. The first time you use the skill, it tells you if a tool it needs is missing.</li>
   </ol>
   <p class="warn">The folder must be called exactly <b>dharmamitra</b>, with <b>SKILL.md</b> directly inside it. If you got <b>dharmamitra 2</b>, or a dharmamitra folder inside another dharmamitra folder, rename it or move the inner one.</p>
 </section>
@@ -255,7 +226,7 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
 
   <p class="small">Have a scan of a Tibetan or Sanskrit text? Put the PDF or image in your project folder and ask <code>OCR scans/mytext.pdf</code>, with your own file name. <span class="ok">Good:</span> a text file under <code>sources/</code>, and the agent tells you how the first page compares with its image.</p>
 
-  <p class="small">If OpenCode asks whether it may read or run files in the skill folder, allow it. The skill lives outside your project folder, so OpenCode may ask the first time. If something does not work, the last slide, “If something goes wrong”, lists the usual causes.</p>
+  <p class="small">If OpenCode asks whether it may read or run files in the skill folder, allow it. The skill lives outside your project folder, so OpenCode may ask the first time. If something does not work, the slide “If something goes wrong”, near the end, lists the usual causes.</p>
 </section>
 
 <section class="slide" data-crumb="Part 2 · What the skill does">
@@ -436,8 +407,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
     <tbody>
       <tr><td data-h="What you see">OpenCode does not know the skill</td><td data-h="What to do">Check the place and the name: <code>.config/opencode/skills/dharmamitra/SKILL.md</code>. Then close OpenCode and open it again.</td></tr>
       <tr><td data-h="What you see">It asks for permission again and again</td><td data-h="What to do">Choose the answer that always allows it. The file <code>README.md</code> in the skill folder shows a setting that allows the folder once and for all.</td></tr>
-      <tr><td data-h="What you see"><code>jq: command not found</code></td><td data-h="What to do">Mac: <code>brew install jq</code>. Windows: <code>winget install --id jqlang.jq -e</code>. Then open OpenCode again.</td></tr>
-      <tr><td data-h="What you see">Windows: <code>bash</code> or <code>python3</code> is not found, or a <code>UnicodeEncodeError</code></td><td data-h="What to do">Go back to “What it needs”: Git for Windows, Python, and the two <code>setx</code> lines. Then close OpenCode and the terminal and open them again.</td></tr>
+      <tr><td data-h="What you see"><code>jq: command not found</code></td><td data-h="What to do">Ask OpenCode to install jq, or do it yourself. Mac: <code>brew install jq</code>. Windows: <code>winget install --id jqlang.jq -e</code>. Then open OpenCode again.</td></tr>
+      <tr><td data-h="What you see">Windows: <code>bash</code> or <code>python3</code> is not found, or a <code>UnicodeEncodeError</code></td><td data-h="What to do">See the next slide, “Setting up the tools by hand”: Git for Windows, Python, and the two <code>setx</code> lines. Then close OpenCode and the terminal and open them again.</td></tr>
       <tr><td data-h="What you see">Windows: it still does not run</td><td data-h="What to do">Run OpenCode inside WSL (<a href="https://opencode.ai/docs/windows-wsl">opencode.ai/docs/windows-wsl</a>). There the Mac steps apply; install jq with <code>sudo apt install jq</code>.</td></tr>
       <tr><td data-h="What you see">A translation call runs out of time</td><td data-h="What to do">Ask for smaller chunks. One call is meant for 3 to 5 sentences, not a chapter.</td></tr>
       <tr><td data-h="What you see">OCR answers “too many requests”, or that the file has too many pages</td><td data-h="What to do">Wait a few minutes and ask again: the server reads two files at a time for each network, and has a daily limit. For a PDF over about 200 pages, ask the agent to split it and read the parts one after another.</td></tr>
@@ -445,6 +416,35 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
       <tr><td data-h="What you see">Terms drift in a long translation</td><td data-h="What to do">Correct the term in the chat. The agent writes it into the brief or the glossary and follows it from the next chunk on.</td></tr>
     </tbody>
   </table>
+</section>
+
+<section class="slide" data-crumb="If something goes wrong · The tools by hand">
+  <p class="eyebrow">If something goes wrong · The tools by hand</p>
+  <h2>Setting up the tools by hand</h2>
+  <p class="lead" style="font-size:.92em">OpenCode normally checks and installs these itself. If it could not: you need OpenCode, set up as in the <a href="https://workshop-data.dharmamitra.org/09%20December%20Wednesday/slides.html">workshop slides</a>, and three small tools that the skill's scripts call: <b>bash</b>, <b>jq</b> and <b>Python 3</b>.</p>
+  <div class="cols">
+    <div class="os">
+      <p class="label">Mac</p>
+      <p style="margin-top:0">Open <b>Terminal</b> and check that both answer with a version number:</p>
+      <div class="cmd"><code>jq --version</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
+      <p>No jq? Install it with <a href="https://brew.sh">Homebrew</a>:</p>
+      <div class="cmd"><code>brew install jq</code><button class="copy" type="button">Copy</button></div>
+      <p>If macOS offers to install the developer tools when you type <code>python3</code>, accept. bash is already there.</p>
+    </div>
+    <div class="os">
+      <p class="label">Windows</p>
+      <p style="margin-top:0">Open <b>PowerShell</b> and run these, one line at a time:</p>
+      <div class="cmd"><code>winget install --id Git.Git -e</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>winget install --id jqlang.jq -e</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
+      <p>If Windows says Python was not found, type <code>python3</code> alone. The Microsoft Store opens: install Python there. Then two settings:</p>
+      <div class="cmd"><code>setx SHELL "C:\Program Files\Git\bin\bash.exe"</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>setx PYTHONUTF8 1</code><button class="copy" type="button">Copy</button></div>
+      <p>Close PowerShell and OpenCode and open them again.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:.8em">Why the two Windows settings: the skill's scripts are bash scripts, and Git for Windows brings bash. The first line tells OpenCode to run its commands there. The second lets Python read and write Tibetan, Chinese and diacritics.</p>
 </section>
 
 </main>
