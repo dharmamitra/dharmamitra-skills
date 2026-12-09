@@ -1,7 +1,7 @@
 ---
 name: dharmamitra
-description: Translate, search and research classical Buddhist texts in Tibetan, Sanskrit, Chinese and Pali with the public DharmaMitra and DharmaNexus APIs. Use when the user wants a canonical passage or a whole text translated (multi-witness machine translation through DharmaMitra's cat-translate, or a scholarly translation the agent writes itself after researching each paragraph with parallel-passage search and the MITRA dictionary); wants parallels or quotations of a passage found in the Kangyur, Tengyur, Taishō, Pali Nikāyas or Sanskrit editions; gives a segmentnr such as BO_K01_D0006:42b-3 to look up; wants variant readings, emendations or a critical apparatus; or wants to know how a text relates to the rest of the canon, which works quote, share or rework it, and where its passages travel across collections and languages. Also resolves a title or author to a DharmaNexus filename such as SA_T07_vakobhau.
-version: 1.0.0
+description: Translate, search, research and OCR classical Buddhist texts in Tibetan, Sanskrit, Chinese and Pali with the public DharmaMitra and DharmaNexus APIs. Use when the user wants a canonical passage or a whole text translated (multi-witness machine translation through DharmaMitra's cat-translate, or a scholarly translation the agent writes itself after researching each paragraph with parallel-passage search and the MITRA dictionary); has a scanned PDF or page image of a Tibetan or Sanskrit text and wants it turned into text (OCR through DharmaMitra's server); wants parallels or quotations of a passage found in the Kangyur, Tengyur, Taishō, Pali Nikāyas or Sanskrit editions; wants variant readings, emendations or a critical apparatus; or wants to know how a text relates to the rest of the canon, which works quote, share or rework it, and where its passages travel across collections and languages.
+version: 1.1.0
 author: DharmaMitra
 ---
 
@@ -14,6 +14,8 @@ Work on classical Buddhist texts (Tibetan, Sanskrit, Chinese, Pali) with the pub
 1. **Translation.** Multi-witness machine translation through DharmaMitra's `cat-translate` API, with the user's glossaries and earlier translations threaded in as context. Or a translation you write yourself, after researching each paragraph with parallel-passage search and the MITRA dictionary.
 2. **Philology and critical editions.** Cross-language parallel retrieval to surface variant readings, propose emendations and build a critical apparatus around a passage.
 3. **Intertextuality.** DharmaNexus's precomputed match layer: which works quote, share or rework a text, and where its passages travel across collections and languages.
+
+A fourth, **OCR**, comes before these when the source is a scan: DharmaMitra's server reads a PDF or page image of Tibetan (pecha, modern print, dbu med) or Sanskrit and other Indic-script print into text.
 
 Your job is to drive the APIs for the user: chunk, thread context, cite exactly, and write structured output to disk.
 
@@ -40,7 +42,7 @@ If OpenCode named a different base directory when it loaded this skill, put that
 
 | In the working directory | What it is |
 | --- | --- |
-| `sources/` | Source texts, one file per language: `<work>.bo.txt`, `<work>.sa.txt`, `<work>.zh.txt`, `<work>.pa.txt` |
+| `sources/` | Source texts, one file per language: `<work>.bo.txt`, `<work>.sa.txt`, `<work>.zh.txt`, `<work>.pa.txt`. OCR output goes here too. |
 | `references/` | The user's own glossaries, style guides and earlier translations |
 | `output/` | What you write: `translations/`, `documents/<work>/`, `critical-editions/`, `intertextuality/` |
 
@@ -57,11 +59,15 @@ Read the task file, then the procedure it names, before the first API call. Do n
 - **`~/.config/opencode/skills/dharmamitra/tasks/translate.md`**: Translate a source passage or file (Sanskrit / Tibetan / Pali / Chinese) using DharmaMitra's cat-translate API, threading in any reference glossaries the user has under references/.
 - **`~/.config/opencode/skills/dharmamitra/tasks/research-translate.md`**: Translate a Tibetan, Sanskrit or Chinese passage or file yourself (the session's own model), researching each paragraph with DharmaMitra's parallel-passage search and the MITRA dictionary (3 + 3 calls per paragraph).
 - **`~/.config/opencode/skills/dharmamitra/tasks/document-translate.md`**: Scholarly translation of a whole document (Tibetan, Sanskrit or Chinese) by the session's own model, with document context carried between chunks, a growing project glossary, analysis before rendering, 3 + 3 research calls per chunk, completeness checks, independent review and uncertainty markers.
+- **`~/.config/opencode/skills/dharmamitra/tasks/ocr.md`**: Turn a scanned PDF or page image into text with DharmaMitra's OCR (Tibetan dbu can and dbu med, Sanskrit and other Indic scripts), ready to translate or search.
 - **`~/.config/opencode/skills/dharmamitra/tasks/find-parallels.md`**: Search the canonical Buddhist corpus (Kangyur / Tengyur / Taishō / Pali Nikāyas / Sanskrit critical editions) for parallels to a given passage or phrase via DharmaMitra's /primary/ endpoint.
-- **`~/.config/opencode/skills/dharmamitra/tasks/lookup-segment.md`**: Fetch a single canonical passage by its DharmaMitra segmentnr (e.g. BO_K01_D0006:42b-3).
 - **`~/.config/opencode/skills/dharmamitra/tasks/critical-edition.md`**: Run a full philological pass on a passage — retrieve cross-language parallels, compare witnesses, surface variant readings and possible emendations, write a critical apparatus to output/critical-editions/.
 - **`~/.config/opencode/skills/dharmamitra/tasks/intertextuality.md`**: Map how a text relates to the rest of the canon — which works quote / share / rework it, where its passages travel across collections and languages. Drives DharmaNexus's matches / table-view layer and writes an intertextuality report to output/intertextuality/.
-- **`~/.config/opencode/skills/dharmamitra/tasks/identify-text.md`**: Resolve a human description (title / author / topic) to a DharmaNexus corpus filename, offline, via the local fuzzy matcher. The filename then feeds intertextuality and search queries.
+
+Two more task files are steps you take inside the work above. Do not offer them to the user as things to ask for; use them when a request needs them (the user cites a segmentnr; a title has to become a corpus filename):
+
+- `~/.config/opencode/skills/dharmamitra/tasks/lookup-segment.md`: Fetch a single canonical passage by its DharmaMitra segmentnr (e.g. BO_K01_D0006:42b-3).
+- `~/.config/opencode/skills/dharmamitra/tasks/identify-text.md`: Resolve a human description (title / author / topic) to a DharmaNexus corpus filename, offline, via the local fuzzy matcher. The filename then feeds intertextuality and search queries.
 
 Three of these translate, and they differ in who does the translating:
 
@@ -92,6 +98,7 @@ They are generated from the DharmaMitra starter for Claude Code and keep its wor
 - `target_language`: always a label string (`"english"`, not `"en"`).
 - Always pipe `/primary/` responses through `--trim` before reading the JSON — the `vector` field will otherwise wreck your context window.
 - Cite using the returned `src_link`. Don't construct DharmaMitra URLs.
+- OCR: leave `--model` on `auto`, write the text to `sources/<work>.<lang>.txt`, and run the parts of a split PDF one at a time.
 - Intertextuality: resolve a title to a `filename` with `identify-text.py` and **confirm it by `displayName`** before any `nexus.sh` call. Always run `nexus.sh table` with `--agg` first, then drill.
 
 ## Anti-patterns
@@ -103,6 +110,7 @@ They are generated from the DharmaMitra starter for Claude Code and keep its wor
 - Don't strip `summary` from `/primary/` results before triage; it's often the only signal that a hit is a quotation in a commentary vs. the canonical text itself.
 - Don't read an empty `nexus.sh table` result as "no intertextual relationship" — not every text's overlaps are precomputed, and a mistyped filter `filename` silently returns 0. Confirm the ID, then fall back to the root text or to `matches` / `/primary/` on its segments.
 - Don't draw a count or a yes/no from a non-`--all` `table` — bare results are page 0 only (100 rows) and can undercount by 10×. Census with `--all`, or filter server-side with `--include-files <B> --all`.
+- Don't translate from OCR output you have not compared with the page image, and don't start several `ocr.sh` runs at once: the server allows two jobs per network address.
 - Don't dump every row of a large `table` result into the report — lead with the `--agg` shape, then quote the parallels that carry the argument.
 
 ## Quick checks
@@ -121,9 +129,12 @@ bash ~/.config/opencode/skills/dharmamitra/scripts/cat-translate.sh --file ~/.co
 
 # Which texts share material with the Abhidharmakośabhāṣya (page 0 only)
 bash ~/.config/opencode/skills/dharmamitra/scripts/nexus.sh table SA_T07_vakobhau --agg
+
+# OCR of a scanned page or PDF of the user's (uploads the file)
+bash ~/.config/opencode/skills/dharmamitra/scripts/ocr.sh <scan.pdf or page.jpg> --out sources/<work>.bo.txt
 ```
 
-The translation call takes 3 to 8 seconds, search 0.3 to 3 seconds, DharmaNexus calls 1 to 5 seconds.
+The translation call takes 3 to 8 seconds, search 0.3 to 3 seconds, DharmaNexus calls 1 to 5 seconds, OCR 1 to 3 seconds per page.
 
 ## Procedures
 

@@ -2,7 +2,7 @@
 
 # DharmaMitra skill for OpenCode
 
-An [agent skill](https://opencode.ai/docs/skills) that gives OpenCode what the DharmaMitra Agent Starterpack gives Claude Code: translation, critical-edition work and intertextuality research on Tibetan, Sanskrit, Chinese and Pali Buddhist texts, through the public DharmaMitra and DharmaNexus APIs. No DharmaMitra account or API key is needed.
+An [agent skill](https://opencode.ai/docs/skills) that gives OpenCode what the DharmaMitra Agent Starterpack gives Claude Code: translation, critical-edition work, intertextuality research and OCR of scans on Tibetan, Sanskrit, Chinese and Pali Buddhist texts, through the public DharmaMitra and DharmaNexus APIs. No DharmaMitra account or API key is needed.
 
 You install it once, globally. After that it is available in whichever folder you start OpenCode in.
 
@@ -28,11 +28,10 @@ Start OpenCode in the folder where your texts are, and ask in plain words:
 | "Translate `sources/vajracchedika` with DharmaMitra" | Multi-witness translation through the `cat-translate` API, chunk by chunk, into `output/translations/` |
 | "Translate `sources/mytext.bo.txt` yourself, researching each paragraph" | The model translates; DharmaMitra's search and the MITRA dictionary are its research tools |
 | "Do a scholarly document translation of `sources/mytext.bo.txt`" | Whole-document procedure with glossary, checks, review and footnotes, into `output/documents/` |
+| "OCR `scans/mytext.pdf`" | DharmaMitra's OCR server reads the scan (Tibetan pecha, modern print and dbu med; Sanskrit and other Indic scripts) into `sources/`, ready to translate |
 | "Find parallels for this passage: …" | Search of the canonical corpus by meaning or exact wording |
-| "Look up segment `BO_K01_D0006:42b-3`" | One passage by its ID |
 | "Build a critical apparatus for `sources/passage.sa.txt`" | Parallels, variant readings and proposed emendations, into `output/critical-editions/` |
 | "Map the intertextuality of Yaśomitra's Abhidharmakośa commentary" | Which texts share material with it and how much, into `output/intertextuality/` |
-| "Which DharmaNexus file is the Madhyamakāvatāra?" | Title or author resolved to a corpus filename |
 
 For translations, put source texts under `sources/` with a language suffix (`vajracchedika.sa.txt`, `vajracchedika.bo.txt`) and your glossaries, style guides or earlier translations under `references/`. Pasting a passage into the chat works too.
 

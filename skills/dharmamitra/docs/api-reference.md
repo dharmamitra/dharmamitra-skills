@@ -130,6 +130,39 @@ URL.
 
 ---
 
+## OCR (`api-search/ocr`)
+
+When the user's source is a scan rather than text, `bash ~/.config/opencode/skills/dharmamitra/scripts/ocr.sh` turns a PDF or a page image into
+text first. It is the same OCR as on dharmamitra.org: unauthenticated, and run as a job on the server.
+
+```bash
+bash ~/.config/opencode/skills/dharmamitra/scripts/ocr.sh scan.pdf --out sources/mytext.bo.txt
+bash ~/.config/opencode/skills/dharmamitra/scripts/ocr.sh edition.pdf --model surya-mitra --iast --out sources/mytext.sa.txt
+```
+
+| Option | Meaning |
+| --- | --- |
+| `--model auto` (default) | Looks at the pages and picks one of the two below |
+| `--model bdrc-mitra` | Tibetan: pecha and modern print, dbu can and dbu med (BDRC's Yigdzin model) |
+| `--model surya-mitra` | Sanskrit and other Indic-script print (MITRA's fine-tune of Surya) |
+| `--wylie` / `--iast` | Transliterate Tibetan to Wylie / Devanagari to IAST in the output |
+| `--instruction TEXT` | Free-form note to the OCR, at most 1000 characters |
+| `--out FILE` | Where the text goes (default: stdout) |
+
+Under the hood: `POST /ocr/?model=…` with the file as multipart field `file` answers `202 {"job_id"}`;
+`GET /ocr/status/<job_id>` gives `status` (`queued`, `processing`, `completed`, `failed`, `cancelled`),
+`pages_processed`, `total_pages`, and on completion either `result.extracted_text` or
+`result_download: true`, in which case the text is at `GET /ocr/result/<job_id>`. `POST /ocr/cancel/<job_id>`
+stops a job. The script does all of this and prints page progress.
+
+Limits: one PDF, JPEG, PNG or WebP per request; a page limit per request (the site names 200 pages for
+Tibetan; past it the job fails with a message naming the limit: split the PDF); two running jobs per
+network address and a daily quota (HTTP 429: wait, do not retry in a loop). Allow 1 to 3 seconds per page. The scan is uploaded to the server, so ask first when the user
+has called the material confidential. The output is machine transcription: check a page against the image
+before translating from it.
+
+---
+
 ## DharmaNexus intertextuality (`api-db`)
 
 `/primary/` finds passages by *meaning*. The **DharmaNexus** layer answers the
@@ -306,5 +339,12 @@ present (Pydantic requires it) — pass the segmentnr itself as the placeholder.
 Use this when you have a citation and want the surrounding text. Note: this
 endpoint returns the matched segment only, not adjacent context. For
 before/after, you'd need a passage-detail endpoint that isn't in this kit.
+
+### From a scan (`/ocr`)
+
+1. Run `bash ~/.config/opencode/skills/dharmamitra/scripts/ocr.sh <scan> --out sources/<work>.<lang>.txt` (split PDFs over about 200 pages and
+   run the parts one after another).
+2. Compare the first page of the output with the page image; if it is poor, name the other model.
+3. Carry on with the translation, philology or intertextuality workflow on the text in `sources/`.
 
 ---

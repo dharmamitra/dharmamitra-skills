@@ -181,7 +181,7 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
       <p>Shows which works quote, share or rework a text, how much they share, and where a passage travels across collections and languages.</p>
     </div>
   </div>
-  <p class="lead">The skill works through the public DharmaMitra and DharmaNexus services. You need no account.</p>
+  <p class="lead">The skill works through the public DharmaMitra and DharmaNexus services. You need no account. If your text is still a scan, it can read it first (OCR).</p>
   <p class="lead">You ask in plain words. The agent reads the skill, picks the function that fits, runs it, and writes the result into your folder.</p>
 </section>
 
@@ -200,10 +200,13 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
         </td>
       </tr>
       <tr>
+        <td>Starting from a scan</td>
+        <td><p class="fn"><span class="chip">ocr</span> a scanned PDF or page image becomes text, Tibetan or Sanskrit</p></td>
+      </tr>
+      <tr>
         <td>Finding passages</td>
         <td>
           <p class="fn"><span class="chip">find-parallels</span> search the canon by meaning or by exact wording</p>
-          <p class="fn"><span class="chip">lookup-segment</span> fetch one passage by its segment number</p>
         </td>
       </tr>
       <tr>
@@ -214,12 +217,11 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
         <td>Mapping a text</td>
         <td>
           <p class="fn"><span class="chip">intertextuality</span> which texts share material with this one, and how much</p>
-          <p class="fn"><span class="chip">identify-text</span> from a title or an author to the file name in the corpus</p>
         </td>
       </tr>
     </tbody>
   </table>
-  <p class="small" style="margin-top:1em">These are the eight functions of the skill. You do not type their names. Describe what you want, as on the next slides.</p>
+  <p class="small" style="margin-top:1em">These are the seven functions of the skill. You do not type their names. Describe what you want, as on the next slides. When a request needs it, the agent also fetches a passage by its segment number, or finds the corpus file name of a text, by itself.</p>
 </section>
 
 <section class="slide" data-crumb="Part 1 · What the skill does">
@@ -267,12 +269,6 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
         <td data-h="You get">A list of hits: title, segment number, excerpt, and a link into the DharmaMitra reading room</td>
       </tr>
       <tr>
-        <td data-h="Function"><span class="chip">lookup-segment</span></td>
-        <td data-h="What it does">Fetches one passage when you already have its segment number.</td>
-        <td data-h="You say" class="say">“Look up segment BO_K01_D0006:42b-3”</td>
-        <td data-h="You get">The passage, its title and its link</td>
-      </tr>
-      <tr>
         <td data-h="Function"><span class="chip">critical-edition</span></td>
         <td data-h="What it does">Collects the parallels of your passage in all four languages, compares each witness with your text, and lists variant readings, gaps and additions, and possible emendations with their support.</td>
         <td data-h="You say" class="say">“Build a critical apparatus for sources/passage.sa.txt”</td>
@@ -290,20 +286,37 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
     <thead><tr><th style="width:19%">Function</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
     <tbody>
       <tr>
-        <td data-h="Function"><span class="chip">identify-text</span></td>
-        <td data-h="What it does">Turns a title, an author or a description into the file name that the corpus uses for the text. The other functions need that name. After the first run it works without a network.</td>
-        <td data-h="You say" class="say">“Which DharmaNexus file is the Madhyamakāvatāra?”</td>
-        <td data-h="You get">Candidate files with their titles. A file name looks like <code>SA_T07_vakobhau</code>. Root text, commentary and chapter files look alike, so check which one you want.</td>
-      </tr>
-      <tr>
         <td data-h="Function"><span class="chip">intertextuality</span></td>
-        <td data-h="What it does">Reads the parallels that DharmaNexus has stored for a whole text: which works share material with it, how many passages, how closely, in which language. It can also compare text A with text B, or follow a single verse.</td>
+        <td data-h="What it does">Reads the parallels that DharmaNexus has stored for a whole text: which works share material with it, how many passages, how closely, in which language. It can also compare text A with text B, or follow a single verse. A title or an author is enough: the agent finds the file name that the corpus uses, and asks you when root text and commentary look alike.</td>
         <td data-h="You say" class="say">“Map the intertextuality of Yaśomitra's Abhidharmakośa commentary”<br><br>“Does text A quote text B?”</td>
         <td data-h="You get"><code>output/intertextuality/&lt;work&gt;.md</code>: an overview table, the parallels that matter side by side, and the places that deserve a critical-edition pass</td>
       </tr>
     </tbody>
   </table>
   <p class="small" style="margin-top:1em">An empty result does not mean “no relationship”. DharmaNexus has not stored parallels for every text. The agent then tries the root text, or searches for single passages.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does · Scans</p>
+  <h2>Start from a scan</h2>
+  <table>
+    <thead><tr><th style="width:19%">Where it runs</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-h="Where it runs"><span class="chip">ocr</span><br>on DharmaMitra's server</td>
+        <td data-h="What it does">Sends a PDF or a page image to DharmaMitra's OCR and waits for the text. Tibetan pecha, modern print and dbu med; Sanskrit and other Indic scripts. No setup, 1 to 3 seconds a page. Wylie or IAST if you ask.</td>
+        <td data-h="You say" class="say">“OCR scans/mytext.pdf”</td>
+        <td data-h="You get"><code>sources/mytext.bo.txt</code>, ready to translate or search</td>
+      </tr>
+      <tr>
+        <td data-h="Where it runs"><span class="chip">dharmamitra-local-ocr</span><br>on your own computer</td>
+        <td data-h="What it does">A second skill, added the same way. It downloads the model once (about 1.5 GB each: BDRC's Yigdzin for Tibetan, MITRA Sanskrit OCR for Sanskrit) and reads the scans on your machine. Nothing is uploaded. Best on a Mac with Apple Silicon or a computer with an NVIDIA graphics card.</td>
+        <td data-h="You say" class="say">“OCR scans/pecha.pdf on my computer”</td>
+        <td data-h="You get">The same text file. A run that stops goes on where it was.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:1em">OCR is machine transcription. The agent compares a page with its image before it builds on the text, and you should too. The second skill is <a href="dharmamitra-local-ocr.zip" download><b>dharmamitra-local-ocr.zip</b></a>; it needs <code>uv</code> and, for Sanskrit, <code>llama.cpp</code>.</p>
 </section>
 
 <section class="slide" data-crumb="Part 1 · What the skill does">
@@ -389,8 +402,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <div class="prompt"><code>Which skills do you have for Buddhist texts?</code><button class="copy" type="button">Copy</button></div>
   <p class="after"><span class="ok">Good:</span> the answer names <b>dharmamitra</b>.</p>
 
-  <div class="prompt"><code>Use the dharmamitra skill: which DharmaNexus file is Yaśomitra's Abhidharmakośa commentary?</code><button class="copy" type="button">Copy</button></div>
-  <p class="after"><span class="ok">Good:</span> a short list of candidate files with their titles. The first time, the skill downloads a small index, which takes a few seconds.</p>
+  <div class="prompt"><code>Use the dharmamitra skill: find Tibetan passages about the mind being clear light by nature</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> a numbered list of passages, each with its title, its segment number and a link into the DharmaMitra reading room.</p>
 
   <div class="prompt"><code>Use the dharmamitra skill and DharmaMitra's translation service to translate: evaṃ mayā śrutam ekasmin samaye bhagavān śrāvastyāṃ viharati sma</code><button class="copy" type="button">Copy</button></div>
   <p class="after"><span class="ok">Good:</span> an English translation comes back within a minute or so, and the agent saves it under <code>output/translations/</code>.</p>
