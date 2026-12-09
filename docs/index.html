@@ -326,12 +326,12 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <table>
     <thead><tr><th style="width:17%">Folder</th><th>What is in it</th></tr></thead>
     <tbody>
-      <tr><td><code>sources/</code></td><td>Your texts, one file per language: <code>name.bo.txt</code> Tibetan, <code>name.sa.txt</code> Sanskrit, <code>name.zh.txt</code> Chinese, <code>name.pa.txt</code> Pali</td></tr>
+      <tr><td><code>sources/</code></td><td>Your texts, one file per language: <code>name.bo.txt</code> Tibetan, <code>name.sa.txt</code> Sanskrit, <code>name.zh.txt</code> Chinese, <code>name.pa.txt</code> Pali. The text read from a scan (OCR) is written here too.</td></tr>
       <tr><td><code>references/</code></td><td>Your glossaries, style notes and earlier translations. Plain text, Markdown, Word and PDF all work.</td></tr>
       <tr><td><code>output/</code></td><td>What the agent writes: translations, critical apparatus, intertextuality reports</td></tr>
     </tbody>
   </table>
-  <p class="small" style="margin-top:1em">You can also paste a passage into the chat and need no folders at all. Word and PDF references need two more tools, pandoc and poppler; the agent tells you if they are missing. The skill keeps a small cache of its own in a folder called <code>data</code> inside the skill folder. You can delete that at any time.</p>
+  <p class="small" style="margin-top:1em">You can also paste a passage into the chat and need no folders at all. A scan can lie anywhere in your project, for example in a folder called <code>scans</code>: name the file when you ask for OCR. Word and PDF references need two more tools, pandoc and poppler; the agent tells you if they are missing. The skill keeps a small cache of its own in a folder called <code>data</code> inside the skill folder. You can delete that at any time.</p>
 </section>
 
 <section class="slide" data-crumb="Setup · Before you add it">
@@ -363,9 +363,24 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <p class="small" style="margin-top:.8em">Why the two Windows settings: the skill's scripts are bash scripts, and Git for Windows brings bash. The first line tells OpenCode to run its commands there. The second lets Python read and write Tibetan, Chinese and diacritics.</p>
 </section>
 
-<section class="slide" data-crumb="Setup · Add the skill">
+<section class="slide" data-crumb="Setup · Let OpenCode add it">
   <p class="eyebrow">Setup · Add the skill</p>
-  <h2>Add the skill</h2>
+  <h2>Let OpenCode add it</h2>
+  <p class="lead">The quick way: OpenCode can fetch the skills from GitHub and put them in the right place itself.</p>
+  <ol class="steps">
+    <li>Start OpenCode, in any folder, and paste this:
+      <div class="prompt" style="margin-top:.5em"><code>The skills for the DharmaMitra project are at https://github.com/dharmamitra/dharmamitra-skills. Can you install them globally, so that they are available everywhere?</code><button class="copy" type="button">Copy</button></div>
+    </li>
+    <li>OpenCode asks whether it may run commands and write outside your project folder. Allow it: it downloads the repository and copies the skills into the skills folder of OpenCode.</li>
+    <li>Close OpenCode and open it again.</li>
+  </ol>
+  <p class="after"><span class="ok">Good:</span> OpenCode reports two folders, <b>dharmamitra</b> and <b>dharmamitra-local-ocr</b>, in <code>~/.config/opencode/skills</code> (Windows: <code>%USERPROFILE%\.config\opencode\skills</code>), each with a <b>SKILL.md</b> directly inside.</p>
+  <p class="small">The tools from “What it needs” are still required. If this does not work, or you would rather do it yourself, the next slide adds the skill by hand.</p>
+</section>
+
+<section class="slide" data-crumb="Setup · Add the skill by hand">
+  <p class="eyebrow">Setup · Add the skill</p>
+  <h2>Or add it by hand</h2>
   <ol class="steps">
     <li>Download <a href="dharmamitra.zip" download><b>dharmamitra.zip</b></a> from the workshop materials.</li>
     <li>Unzip it (Mac: double-click it; Windows: right-click it and choose <b>Extract All</b>). You get a folder called <b>dharmamitra</b>. Inside it is a file called <b>SKILL.md</b>.</li>
@@ -408,6 +423,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
   <div class="prompt"><code>Use the dharmamitra skill and DharmaMitra's translation service to translate: evaṃ mayā śrutam ekasmin samaye bhagavān śrāvastyāṃ viharati sma</code><button class="copy" type="button">Copy</button></div>
   <p class="after"><span class="ok">Good:</span> an English translation comes back within a minute or so, and the agent saves it under <code>output/translations/</code>.</p>
 
+  <p class="small">Have a scan of a Tibetan or Sanskrit text? Put the PDF or image in your project folder and ask <code>OCR scans/mytext.pdf</code>, with your own file name. <span class="ok">Good:</span> a text file under <code>sources/</code>, and the agent tells you how the first page compares with its image.</p>
+
   <p class="small">If OpenCode asks whether it may read or run files in the skill folder, allow it. The skill lives outside your project folder, so OpenCode may ask the first time.</p>
 </section>
 
@@ -423,6 +440,8 @@ html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margi
       <tr><td data-h="What you see">Windows: <code>bash</code> or <code>python3</code> is not found, or a <code>UnicodeEncodeError</code></td><td data-h="What to do">Go back to “What it needs”: Git for Windows, Python, and the two <code>setx</code> lines. Then close OpenCode and the terminal and open them again.</td></tr>
       <tr><td data-h="What you see">Windows: it still does not run</td><td data-h="What to do">Run OpenCode inside WSL (<a href="https://opencode.ai/docs/windows-wsl">opencode.ai/docs/windows-wsl</a>). There the Mac steps apply; install jq with <code>sudo apt install jq</code>.</td></tr>
       <tr><td data-h="What you see">A translation call runs out of time</td><td data-h="What to do">Ask for smaller chunks. One call is meant for 3 to 5 sentences, not a chapter.</td></tr>
+      <tr><td data-h="What you see">OCR answers “too many requests”, or that the file has too many pages</td><td data-h="What to do">Wait a few minutes and ask again: the server reads two files at a time for each network, and has a daily limit. For a PDF over about 200 pages, ask the agent to split it and read the parts one after another.</td></tr>
+      <tr><td data-h="What you see">The OCR text is poor</td><td data-h="What to do">Ask the agent to read it again with the other model: one is for Tibetan, one for Sanskrit and other Indic scripts. For material that must not be uploaded, use <b>dharmamitra-local-ocr</b>.</td></tr>
       <tr><td data-h="What you see">Terms drift in a long translation</td><td data-h="What to do">Correct the term in the chat. The agent writes it into the brief or the glossary and follows it from the next chunk on.</td></tr>
     </tbody>
   </table>
