@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The DharmaMitra skill for OpenCode · what it does · how to add it on Mac and Windows</title>
+<meta name="description" content="What the DharmaMitra skill for OpenCode does, and how to install it on macOS and Windows.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-serif@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css">
+<style>
+:root {
+  --paper: #f4f2ec; --surface: #ffffff; --surface-2: #eae6dd; --stage: #e9e6df;
+  --ink: #1a1714; --ink-2: #635d53; --line: #cdc7ba;
+  --cobalt: #1e407c; --cobalt-hover: #16305e; --cobalt-tint: #e6ecf6; --cobalt-line: #b6c6de;
+  --seal: #a8322a; --seal-tint: #f6e4e1; --seal-line: #e2b5af;
+  --pass: #2e6b3a; --pass-tint: #e5efe6; --pass-line: #b5ccb8;
+  --f-title: 'IBM Plex Serif', 'Noto Serif', 'Songti TC', Georgia, serif;
+  --f-mono: 'IBM Plex Mono', 'Noto Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--stage); color: var(--ink); font-family: var(--f-mono); }
+
+/* ---------- a slide, in either view ---------- */
+.slide { background: var(--paper); line-height: 1.5; }
+.eyebrow { margin: 0; font-size: .72em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cobalt); }
+h1, h2 { font-family: var(--f-title); font-weight: 700; letter-spacing: -.012em; margin: 0; }
+h2 { font-size: 2.5em; line-height: 1.12; margin: .22em 0 .5em; }
+p { margin: 0 0 .7em; }
+a { color: var(--cobalt); text-underline-offset: .18em; }
+a:hover { color: var(--cobalt-hover); }
+b, strong { font-weight: 600; }
+code { font-family: var(--f-mono); }
+.lead { font-size: 1.02em; max-width: 62em; }
+.small { font-size: .8em; color: var(--ink-2); }
+.say { color: var(--cobalt); }
+.foot { font-size: .66em; letter-spacing: .05em; color: var(--ink-2); display: flex; justify-content: space-between; gap: 2em; }
+html.read .foot .keys { display: none; }
+
+.chip {
+  display: inline-block; white-space: nowrap; padding: .1em .7em; border-radius: 99em;
+  border: 1px solid var(--cobalt-line); background: var(--cobalt-tint); color: var(--cobalt); font-weight: 600; font-size: .95em;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: .8em; }
+th {
+  text-align: left; font-size: .78em; font-weight: 600; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ink-2); padding: .5em .7em; border-bottom: 1px solid var(--ink);
+}
+td { vertical-align: top; padding: .62em .7em; border-bottom: 1px solid var(--line); }
+td:first-child { font-weight: 600; }
+td .chip + .chip { margin-left: .2em; }
+.fn { margin: 0 0 .42em; }
+.fn:last-child { margin: 0; }
+
+.cards { display: flex; gap: 1.1em; margin: .2em 0 1.1em; }
+.card { flex: 1; background: var(--surface); border: 1px solid var(--line); border-top: .28em solid var(--cobalt); border-radius: .3em; padding: .9em 1.05em 1em; }
+.card h3 { font-family: var(--f-title); font-size: 1.36em; line-height: 1.2; margin: 0 0 .4em; }
+.card p { font-size: .84em; margin: 0; }
+
+.cols { display: flex; gap: 1em; align-items: stretch; }
+.os { flex: 1; min-width: 0; background: var(--surface); border-left: .3em solid var(--cobalt); border-radius: .3em; padding: .65em .9em .75em; }
+.os .label { font-size: .62em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cobalt); margin: 0 0 .35em; }
+.os p { font-size: .8em; margin: .45em 0 0; }
+.cmd { display: flex; align-items: center; justify-content: space-between; gap: .8em; margin: .28em 0; }
+.cmd code { font-size: .88em; overflow-wrap: anywhere; }
+.os.plain { border-left-color: var(--line); background: transparent; padding-left: .9em; }
+.col { flex: 1; min-width: 0; }
+.under { font-size: .8em; margin: .5em 0 0; padding: 0 .2em; }
+
+.copy {
+  flex: none; font-family: var(--f-mono); font-size: .64em; font-weight: 600; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--ink); border-radius: .35em; padding: .32em 1em; cursor: pointer;
+}
+.copy:hover { background: var(--cobalt-tint); border-color: var(--cobalt); color: var(--cobalt); }
+.copy.done { background: var(--pass-tint); border-color: var(--pass); color: var(--pass); }
+.copy:focus-visible, .nav button:focus-visible, .view:focus-visible, a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+
+ol.steps { margin: 0; padding-left: 1.7em; font-size: .92em; }
+ol.steps > li { margin: 0 0 .62em; padding-left: .25em; }
+ol.steps > li::marker { font-weight: 600; }
+.warn { font-size: .8em; background: var(--seal-tint); border: 1px solid var(--seal-line); color: #7c231d; border-radius: .3em; padding: .55em .85em; margin: .2em 0 0; }
+.ok { color: var(--pass); font-weight: 600; }
+
+.prompt { background: var(--surface); border-left: .3em solid var(--cobalt); border-radius: .3em; padding: .55em .9em; margin: 0 0 .25em; display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.prompt code { font-size: .9em; }
+.after { font-size: .8em; color: var(--ink-2); margin: 0 0 .9em .2em; }
+
+/* cover */
+.cover h1 { font-size: 4.3em; line-height: 1.04; margin: .14em 0 .2em; }
+.cover .sub { font-size: 1.12em; color: var(--ink-2); max-width: 40em; }
+.by { display: flex; align-items: center; gap: .8em; }
+.badge { width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--cobalt); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: .8em; letter-spacing: .04em; }
+.by b { display: block; font-size: .86em; }
+.by span { font-size: .72em; color: var(--ink-2); }
+.hint { font-size: .68em; color: var(--ink-2); }
+
+/* ---------- slide view ---------- */
+html.deck, html.deck body { height: 100%; overflow: hidden; }
+html.deck .slide {
+  position: fixed; inset: 0; display: none; flex-direction: column; overflow: auto;
+  padding: 3.3em 6.2em 2.5em 4.3em; font-size: clamp(9px, min(1.28vw, 2.28vh), 30px);
+}
+html.deck .slide.active { display: flex; }
+html.deck .slide .foot { margin-top: auto; padding-top: 1em; }
+html.deck .cover { justify-content: center; background: radial-gradient(60em 34em at 104% 108%, #c6d3ea 0%, rgba(198, 211, 234, 0) 62%) var(--paper); }
+html.deck .cover .foot { display: none; }
+html.deck .cover .bottom { position: absolute; left: 4.3em; right: 6.2em; bottom: 2.6em; display: flex; justify-content: space-between; align-items: flex-end; }
+.nav { position: fixed; right: 1.4vw; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .7em; z-index: 5; font-size: clamp(9px, min(1.28vw, 2.28vh), 30px); }
+.nav button {
+  width: 2.7em; height: 2.7em; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .55);
+  color: var(--ink-2); font-size: 1em; cursor: pointer; display: grid; place-items: center; padding: 0;
+}
+.nav button:hover { background: var(--surface); color: var(--cobalt); border-color: var(--cobalt-line); }
+.nav button[disabled] { opacity: .35; cursor: default; }
+.progress { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: var(--surface-2); z-index: 5; }
+.progress i { display: block; height: 100%; width: 0; background: var(--cobalt); transition: width .25s ease; }
+.view {
+  position: fixed; right: 1.4vw; bottom: 14px; z-index: 6; font-family: var(--f-mono); font-size: 11px; color: var(--ink-2);
+  background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: 99em; padding: 4px 12px; cursor: pointer;
+}
+.view:hover { color: var(--cobalt); border-color: var(--cobalt-line); }
+
+/* ---------- page view: every slide in a column, for narrow windows and print ---------- */
+html.read .slide { font-size: 15px; max-width: 1060px; margin: 16px auto; padding: 30px 30px 22px; border: 1px solid var(--line); border-radius: 4px; }
+html.read .slide .foot { margin-top: 1.6em; }
+html.read .cover h1 { font-size: 3em; }
+html.read .cover .bottom { margin-top: 2em; display: flex; justify-content: space-between; align-items: flex-end; gap: 1em; }
+html.read .cover .hint, html.read .cover .foot, html.read .nav, html.read .progress { display: none; }
+html.read .view { position: sticky; float: right; top: 10px; bottom: auto; margin: 10px 14px 0 0; }
+@media (max-width: 800px) {
+  html.read .slide { margin: 10px; padding: 22px 18px 16px; }
+  html.read h2 { font-size: 1.9em; }
+  html.read .cover h1 { font-size: 2.3em; }
+  html.read .cards, html.read .cols { flex-direction: column; }
+  html.read table, html.read tbody, html.read tr, html.read td { display: block; width: auto; }
+  html.read thead { display: none; }
+  html.read tr { border-bottom: 1px solid var(--line); padding: .5em 0; }
+  html.read td { border: 0; padding: .2em 0; }
+  html.read td[data-h]::before { content: attr(data-h); display: block; font-size: .7em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+}
+@media print {
+  body { background: #fff; }
+  .view, .nav, .progress, .copy { display: none !important; }
+  html .slide { position: static !important; display: block !important; font-size: 11pt !important; border: 0; margin: 0 0 18pt; padding: 0; break-inside: avoid; background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
+</head>
+<body>
+
+<button class="view" type="button" aria-label="Switch between slide view and page view">Page view</button>
+
+<main>
+
+<section class="slide cover" data-crumb="Cover">
+  <p class="eyebrow">DharmaMitra · a skill for OpenCode</p>
+  <h1>The DharmaMitra skill</h1>
+  <p class="sub">What it does, and how to add it to OpenCode on Mac and Windows</p>
+  <div class="bottom">
+    <div class="by"><div class="badge" aria-hidden="true">DM</div><div><b>DharmaMitra</b><span>dharmamitra.org</span></div></div>
+    <div class="hint">Press Space or →, or swipe, to begin</div>
+  </div>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does</p>
+  <h2>One skill, three kinds of work</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Translation</h3>
+      <p>Tibetan, Sanskrit, Chinese and Pali into English or another language. Either DharmaMitra's translation service does the translating, or your own model does, after it has researched each paragraph.</p>
+    </div>
+    <div class="card">
+      <h3>Critical editions</h3>
+      <p>Finds the parallels of a passage across the canon and across languages, lines the witnesses up against your text, and lists variant readings and possible emendations.</p>
+    </div>
+    <div class="card">
+      <h3>Intertextuality</h3>
+      <p>Shows which works quote, share or rework a text, how much they share, and where a passage travels across collections and languages.</p>
+    </div>
+  </div>
+  <p class="lead">The skill works through the public DharmaMitra and DharmaNexus services. You need no account.</p>
+  <p class="lead">You ask in plain words. The agent reads the skill, picks the function that fits, runs it, and writes the result into your folder.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does</p>
+  <h2>What you can ask for</h2>
+  <table>
+    <thead><tr><th style="width:17%">Used for</th><th>Functions</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Translating</td>
+        <td>
+          <p class="fn"><span class="chip">translate</span> DharmaMitra's translation service translates</p>
+          <p class="fn"><span class="chip">research-translate</span> your model translates, one researched paragraph at a time</p>
+          <p class="fn"><span class="chip">document-translate</span> your model translates a whole text as scholarly translation</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Finding passages</td>
+        <td>
+          <p class="fn"><span class="chip">find-parallels</span> search the canon by meaning or by exact wording</p>
+          <p class="fn"><span class="chip">lookup-segment</span> fetch one passage by its segment number</p>
+        </td>
+      </tr>
+      <tr>
+        <td>Editing a text</td>
+        <td><p class="fn"><span class="chip">critical-edition</span> variant readings, possible emendations, a critical apparatus</p></td>
+      </tr>
+      <tr>
+        <td>Mapping a text</td>
+        <td>
+          <p class="fn"><span class="chip">intertextuality</span> which texts share material with this one, and how much</p>
+          <p class="fn"><span class="chip">identify-text</span> from a title or an author to the file name in the corpus</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:1em">These are the eight functions of the skill. You do not type their names. Describe what you want, as on the next slides.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does · Translating</p>
+  <h2>Three ways to translate</h2>
+  <table>
+    <thead><tr><th style="width:18%">Function</th><th style="width:14%">Who translates</th><th style="width:15%">Languages</th><th>What happens</th><th style="width:20%">You say</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-h="Function"><span class="chip">translate</span></td>
+        <td data-h="Who translates">DharmaMitra's translation service</td>
+        <td data-h="Languages">Tibetan, Sanskrit, Chinese, Pali → any language</td>
+        <td data-h="What happens">Versions of one passage in several languages are weighed together. Your glossary and your earlier translation go along as context. It pauses every 5 chunks so you can correct terms.</td>
+        <td data-h="You say" class="say">“Translate sources/vajracchedika with DharmaMitra”</td>
+      </tr>
+      <tr>
+        <td data-h="Function"><span class="chip">research-translate</span></td>
+        <td data-h="Who translates">The model you run in OpenCode</td>
+        <td data-h="Languages">Tibetan, Sanskrit, Chinese → English</td>
+        <td data-h="What happens">Before each paragraph the model may make 3 searches for parallel passages with published English, and 3 look-ups in the MITRA dictionary. Then it translates.</td>
+        <td data-h="You say" class="say">“Translate sources/mytext.bo.txt yourself, researching each paragraph”</td>
+      </tr>
+      <tr>
+        <td data-h="Function"><span class="chip">document-translate</span></td>
+        <td data-h="Who translates">The model you run in OpenCode</td>
+        <td data-h="Languages">Tibetan, Sanskrit, Chinese → English</td>
+        <td data-h="What happens">The same research, for a whole text: a glossary that grows, analysis before rendering, a completeness check, a second reader, and footnotes with ⟦?⟧ on uncertain lines.</td>
+        <td data-h="You say" class="say">“Do a scholarly document translation of sources/mytext.bo.txt”</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:1em">Results: <code>output/translations/</code> for the first two, <code>output/documents/&lt;work&gt;/</code> for the third. If you only say “translate this”, the agent asks which of the three you want. The two research functions can hand the translating to Gemini: set <code>GEMINI_API_KEY</code> and say “use the Gemini engine”.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does · Finding and editing</p>
+  <h2>Find passages, build an apparatus</h2>
+  <table>
+    <thead><tr><th style="width:19%">Function</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-h="Function"><span class="chip">find-parallels</span></td>
+        <td data-h="What it does">Searches the Kangyur, Tengyur, Taishō, Pali Nikāyas and Sanskrit editions for a passage or a phrase, by meaning or by exact wording.</td>
+        <td data-h="You say" class="say">“Find parallels for this verse: …”</td>
+        <td data-h="You get">A list of hits: title, segment number, excerpt, and a link into the DharmaMitra reading room</td>
+      </tr>
+      <tr>
+        <td data-h="Function"><span class="chip">lookup-segment</span></td>
+        <td data-h="What it does">Fetches one passage when you already have its segment number.</td>
+        <td data-h="You say" class="say">“Look up segment BO_K01_D0006:42b-3”</td>
+        <td data-h="You get">The passage, its title and its link</td>
+      </tr>
+      <tr>
+        <td data-h="Function"><span class="chip">critical-edition</span></td>
+        <td data-h="What it does">Collects the parallels of your passage in all four languages, compares each witness with your text, and lists variant readings, gaps and additions, and possible emendations with their support.</td>
+        <td data-h="You say" class="say">“Build a critical apparatus for sources/passage.sa.txt”</td>
+        <td data-h="You get"><code>output/critical-editions/&lt;work&gt;.md</code>, every citation with its segment number and link</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:1em">A search that finds nothing does not show that the passage is absent. Ask the agent to search all languages, or to search by meaning only.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does · Mapping</p>
+  <h2>Map a text across the canon</h2>
+  <table>
+    <thead><tr><th style="width:19%">Function</th><th>What it does</th><th style="width:25%">You say</th><th style="width:22%">You get</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-h="Function"><span class="chip">identify-text</span></td>
+        <td data-h="What it does">Turns a title, an author or a description into the file name that the corpus uses for the text. The other functions need that name. After the first run it works without a network.</td>
+        <td data-h="You say" class="say">“Which DharmaNexus file is the Madhyamakāvatāra?”</td>
+        <td data-h="You get">Candidate files with their titles. A file name looks like <code>SA_T07_vakobhau</code>. Root text, commentary and chapter files look alike, so check which one you want.</td>
+      </tr>
+      <tr>
+        <td data-h="Function"><span class="chip">intertextuality</span></td>
+        <td data-h="What it does">Reads the parallels that DharmaNexus has stored for a whole text: which works share material with it, how many passages, how closely, in which language. It can also compare text A with text B, or follow a single verse.</td>
+        <td data-h="You say" class="say">“Map the intertextuality of Yaśomitra's Abhidharmakośa commentary”<br><br>“Does text A quote text B?”</td>
+        <td data-h="You get"><code>output/intertextuality/&lt;work&gt;.md</code>: an overview table, the parallels that matter side by side, and the places that deserve a critical-edition pass</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:1em">An empty result does not mean “no relationship”. DharmaNexus has not stored parallels for every text. The agent then tries the root text, or searches for single passages.</p>
+</section>
+
+<section class="slide" data-crumb="Part 1 · What the skill does">
+  <p class="eyebrow">Part 1 · What the skill does</p>
+  <h2>Where your files go</h2>
+  <p class="lead">Start OpenCode in the folder that holds your project. The skill uses three folders there and makes them when it needs them.</p>
+  <table>
+    <thead><tr><th style="width:17%">Folder</th><th>What is in it</th></tr></thead>
+    <tbody>
+      <tr><td><code>sources/</code></td><td>Your texts, one file per language: <code>name.bo.txt</code> Tibetan, <code>name.sa.txt</code> Sanskrit, <code>name.zh.txt</code> Chinese, <code>name.pa.txt</code> Pali</td></tr>
+      <tr><td><code>references/</code></td><td>Your glossaries, style notes and earlier translations. Plain text, Markdown, Word and PDF all work.</td></tr>
+      <tr><td><code>output/</code></td><td>What the agent writes: translations, critical apparatus, intertextuality reports</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:1em">You can also paste a passage into the chat and need no folders at all. Word and PDF references need two more tools, pandoc and poppler; the agent tells you if they are missing. The skill keeps a small cache of its own in a folder called <code>data</code> inside the skill folder. You can delete that at any time.</p>
+</section>
+
+<section class="slide" data-crumb="Setup · Before you add it">
+  <p class="eyebrow">Setup · Before you add it</p>
+  <h2>What it needs</h2>
+  <p class="lead" style="font-size:.92em">OpenCode, set up as in the <a href="https://workshop-data.dharmamitra.org/09%20December%20Wednesday/slides.html">workshop slides</a>, and three small tools that the skill's scripts call: <b>bash</b>, <b>jq</b> and <b>Python 3</b>.</p>
+  <div class="cols">
+    <div class="os">
+      <p class="label">Mac</p>
+      <p style="margin-top:0">Open <b>Terminal</b> and check that both answer with a version number:</p>
+      <div class="cmd"><code>jq --version</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
+      <p>No jq? Install it with <a href="https://brew.sh">Homebrew</a>:</p>
+      <div class="cmd"><code>brew install jq</code><button class="copy" type="button">Copy</button></div>
+      <p>If macOS offers to install the developer tools when you type <code>python3</code>, accept. bash is already there.</p>
+    </div>
+    <div class="os">
+      <p class="label">Windows</p>
+      <p style="margin-top:0">Open <b>PowerShell</b> and run these, one line at a time:</p>
+      <div class="cmd"><code>winget install --id Git.Git -e</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>winget install --id jqlang.jq -e</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>python3 --version</code><button class="copy" type="button">Copy</button></div>
+      <p>If Windows says Python was not found, type <code>python3</code> alone. The Microsoft Store opens: install Python there. Then two settings:</p>
+      <div class="cmd"><code>setx SHELL "C:\Program Files\Git\bin\bash.exe"</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>setx PYTHONUTF8 1</code><button class="copy" type="button">Copy</button></div>
+      <p>Close PowerShell and OpenCode and open them again.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:.8em">Why the two Windows settings: the skill's scripts are bash scripts, and Git for Windows brings bash. The first line tells OpenCode to run its commands there. The second lets Python read and write Tibetan, Chinese and diacritics.</p>
+</section>
+
+<section class="slide" data-crumb="Setup · Add the skill">
+  <p class="eyebrow">Setup · Add the skill</p>
+  <h2>Add the skill</h2>
+  <ol class="steps">
+    <li>Download <a href="dharmamitra.zip" download><b>dharmamitra.zip</b></a> from the workshop materials.</li>
+    <li>Unzip it (Mac: double-click it; Windows: right-click it and choose <b>Extract All</b>). You get a folder called <b>dharmamitra</b>. Inside it is a file called <b>SKILL.md</b>.</li>
+    <li>Open the <b>skills</b> folder of OpenCode.
+      <div class="cols" style="margin-top:.5em">
+        <div class="col">
+          <div class="os">
+            <p class="label">Mac</p>
+            <div class="cmd"><code>~/.config/opencode/skills</code><button class="copy" type="button">Copy</button></div>
+          </div>
+          <p class="under">In Finder, choose <b>Go → Go to Folder…</b>, paste this and press <b>Return</b>.</p>
+        </div>
+        <div class="col">
+          <div class="os">
+            <p class="label">Windows</p>
+            <div class="cmd"><code>%USERPROFILE%\.config\opencode\skills</code><button class="copy" type="button">Copy</button></div>
+          </div>
+          <p class="under">In File Explorer, paste this into the address bar and press <b>Enter</b>.</p>
+        </div>
+      </div>
+      <p class="small" style="margin:.35em 0 0">No skills folder yet? Open the <b>opencode</b> folder one level up and make a new folder called <b>skills</b>.</p>
+    </li>
+    <li>Drag the <b>dharmamitra</b> folder into the <b>skills</b> folder.</li>
+    <li>Close OpenCode and open it again.</li>
+  </ol>
+  <p class="warn">The folder must be called exactly <b>dharmamitra</b>, with <b>SKILL.md</b> directly inside it. If you got <b>dharmamitra 2</b>, or a dharmamitra folder inside another dharmamitra folder, rename it or move the inner one.</p>
+</section>
+
+<section class="slide" data-crumb="Setup · Check">
+  <p class="eyebrow">Setup · Check</p>
+  <h2>Check that it works</h2>
+  <p class="lead" style="font-size:.92em">Start OpenCode in your project folder and ask these three things, one after the other.</p>
+
+  <div class="prompt"><code>Which skills do you have for Buddhist texts?</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> the answer names <b>dharmamitra</b>.</p>
+
+  <div class="prompt"><code>Use the dharmamitra skill: which DharmaNexus file is Yaśomitra's Abhidharmakośa commentary?</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> a short list of candidate files with their titles. The first time, the skill downloads a small index, which takes a few seconds.</p>
+
+  <div class="prompt"><code>Use the dharmamitra skill and DharmaMitra's translation service to translate: evaṃ mayā śrutam ekasmin samaye bhagavān śrāvastyāṃ viharati sma</code><button class="copy" type="button">Copy</button></div>
+  <p class="after"><span class="ok">Good:</span> an English translation comes back within a minute or so, and the agent saves it under <code>output/translations/</code>.</p>
+
+  <p class="small">If OpenCode asks whether it may read or run files in the skill folder, allow it. The skill lives outside your project folder, so OpenCode may ask the first time.</p>
+</section>
+
+<section class="slide" data-crumb="Setup · If something goes wrong">
+  <p class="eyebrow">Setup · If something goes wrong</p>
+  <h2>If something goes wrong</h2>
+  <table>
+    <thead><tr><th style="width:36%">What you see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td data-h="What you see">OpenCode does not know the skill</td><td data-h="What to do">Check the place and the name: <code>.config/opencode/skills/dharmamitra/SKILL.md</code>. Then close OpenCode and open it again.</td></tr>
+      <tr><td data-h="What you see">It asks for permission again and again</td><td data-h="What to do">Choose the answer that always allows it. The file <code>README.md</code> in the skill folder shows a setting that allows the folder once and for all.</td></tr>
+      <tr><td data-h="What you see"><code>jq: command not found</code></td><td data-h="What to do">Mac: <code>brew install jq</code>. Windows: <code>winget install --id jqlang.jq -e</code>. Then open OpenCode again.</td></tr>
+      <tr><td data-h="What you see">Windows: <code>bash</code> or <code>python3</code> is not found, or a <code>UnicodeEncodeError</code></td><td data-h="What to do">Go back to “What it needs”: Git for Windows, Python, and the two <code>setx</code> lines. Then close OpenCode and the terminal and open them again.</td></tr>
+      <tr><td data-h="What you see">Windows: it still does not run</td><td data-h="What to do">Run OpenCode inside WSL (<a href="https://opencode.ai/docs/windows-wsl">opencode.ai/docs/windows-wsl</a>). There the Mac steps apply; install jq with <code>sudo apt install jq</code>.</td></tr>
+      <tr><td data-h="What you see">A translation call runs out of time</td><td data-h="What to do">Ask for smaller chunks. One call is meant for 3 to 5 sentences, not a chapter.</td></tr>
+      <tr><td data-h="What you see">Terms drift in a long translation</td><td data-h="What to do">Correct the term in the chat. The agent writes it into the brief or the glossary and follows it from the next chunk on.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<div class="nav" aria-label="Slides">
+  <button type="button" id="prev" aria-label="Previous slide">‹</button>
+  <button type="button" id="next" aria-label="Next slide">›</button>
+</div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var bar = document.querySelector('.progress i');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var viewButton = document.querySelector('.view');
+  var current = 0;
+  var chosenByHand = false;
+
+  slides.forEach(function (slide, k) {
+    slide.id = String(k + 1);
+    var foot = document.createElement('div');
+    foot.className = 'foot';
+    var place = document.createElement('span');
+    place.textContent = (k + 1) + ' / ' + total + ' · ' + (slide.dataset.crumb || '');
+    var keys = document.createElement('span');
+    keys.className = 'keys';
+    keys.textContent = '← → move · F full screen · S page view';
+    foot.appendChild(place);
+    foot.appendChild(keys);
+    slide.appendChild(foot);
+  });
+
+  function show(n) {
+    current = Math.max(0, Math.min(total - 1, n));
+    slides.forEach(function (slide, k) { slide.classList.toggle('active', k === current); });
+    bar.style.width = ((current + 1) / total * 100) + '%';
+    prev.disabled = current === 0;
+    next.disabled = current === total - 1;
+    if (history.replaceState) { history.replaceState(null, '', '#' + (current + 1)); }
+  }
+
+  function setView(view) {
+    root.className = view;
+    viewButton.textContent = view === 'deck' ? 'Page view' : 'Slide view';
+    if (view === 'deck') { window.scrollTo(0, 0); show(current); }
+    else { slides[current].scrollIntoView(); }
+  }
+
+  function roomForSlides() { return window.innerWidth >= 900 && window.innerHeight >= 500; }
+
+  function fromHash() {
+    var n = parseInt(location.hash.slice(1), 10);
+    return n >= 1 && n <= total ? n - 1 : 0;
+  }
+
+  prev.addEventListener('click', function () { show(current - 1); });
+  next.addEventListener('click', function () { show(current + 1); });
+  viewButton.addEventListener('click', function () {
+    chosenByHand = true;
+    setView(root.className === 'deck' ? 'read' : 'deck');
+  });
+  window.addEventListener('resize', function () {
+    if (!chosenByHand) {
+      var want = roomForSlides() ? 'deck' : 'read';
+      if (want !== root.className) { setView(want); }
+    }
+  });
+  window.addEventListener('hashchange', function () {
+    current = fromHash();
+    if (root.className === 'deck') { show(current); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    var onControl = e.target.closest && e.target.closest('button, a, input, textarea');
+    var key = e.key;
+    if (key === 'f' || key === 'F') {
+      if (document.fullscreenElement) { document.exitFullscreen(); }
+      else if (root.requestFullscreen) { root.requestFullscreen(); }
+      return;
+    }
+    if (key === 's' || key === 'S') { viewButton.click(); return; }
+    if (root.className !== 'deck') { return; }
+    if (key === 'ArrowRight' || key === 'PageDown' || (key === ' ' && !onControl)) { e.preventDefault(); show(current + 1); }
+    else if (key === 'ArrowLeft' || key === 'PageUp') { e.preventDefault(); show(current - 1); }
+    else if (key === 'Home') { e.preventDefault(); show(0); }
+    else if (key === 'End') { e.preventDefault(); show(total - 1); }
+  });
+
+  var touchX = null;
+  document.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null || root.className !== 'deck') { return; }
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); }
+  }, { passive: true });
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (err) { reject(err); }
+      document.body.removeChild(area);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest && e.target.closest('.copy');
+    if (!button) { return; }
+    var code = button.parentNode.querySelector('code');
+    copyText(code.textContent).then(function () {
+      button.textContent = 'Copied';
+      button.classList.add('done');
+      setTimeout(function () { button.textContent = 'Copy'; button.classList.remove('done'); }, 1400);
+    }, function () {
+      var range = document.createRange();
+      range.selectNodeContents(code);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Press Ctrl+C';
+      setTimeout(function () { button.textContent = 'Copy'; }, 2200);
+    });
+  });
+
+  current = fromHash();
+  setView(roomForSlides() ? 'deck' : 'read');
+})();
+</script>
+</body>
+</html>
